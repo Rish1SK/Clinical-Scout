@@ -1,0 +1,19 @@
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Claude settings and local notes
+.claude/
+progress.md
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Editor and system files
+.idea/
+.DS_Store
+Thumbs.db

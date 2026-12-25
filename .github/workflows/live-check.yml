@@ -1,0 +1,27 @@
+# Runs the two live checks with the GROQ_API_KEY repository secret.
+# It only starts by hand, because each run uses about 6,000 tokens of the free daily allowance.
+name: Live check
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  live-check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: Install the backend
+        run: python -m pip install -r backend/requirements.txt
+      - name: Search ClinicalTrials.gov
+        run: python -m backend.scripts.live_check
+      - name: Run both agents once
+        env:
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+        run: python -m backend.scripts.agents_check
